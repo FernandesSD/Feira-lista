@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de compras</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+     <h1>Lista de compras supermercado</h1>
+
+     <form method="post" action="teste.jsp">
+        <label>Nome:</label>
+        <input type="text" name="nome" required>  
+        
+        <label>Data:</label>
+        <input type="date" name="diameseano" required> 
+        <br><br>
+
+ <!-- Categoria de itens Básicos -->
+<fieldset>
+        <legend><span style="font-size:24px;">🍚</span> Itens Básicos</legend>
+        
+        <label>Selecione os itens:</label><br>
+        <input type="checkbox" name="básicos[]" value="arroz"> Arroz      
+        <input type="checkbox" name="básicos[]" value="feijão"> Feijão
+        <input type="checkbox" name="básicos[]" value="macarrão"> Macarrão
+        <input type="checkbox" name="básicos[]" value="cuscuz"> Cuscuz
+        <input type="checkbox" name="básicos[]" value="outro"> Outro
+        <br><br>
+
+
+        <Label>Nome do produto:</Label>
+        <select name="produto_básico">
+             <option value="">Selecione o nome do produto</option>
+             <option value="arroz">Arroz</option>
+             <option value="feijão">Feijão</option>
+             <option value="macarrão">Macarrão</option>
+             <option value="cuscuz">Cuscuz</option>
+             <option value="outro">Outro</option>
+        </select>
+
+        <label>Unidades:</label>
+        <input type="number" name="quantidade_básico" min="1"  style="width: 50px;">
+</fieldset>
+<br>
+
+<!-- Categoria de laticínios -->
+<fieldset>
+        <legend><span style="font-size:24px;">🧀</span> Laticínios</legend>
+        
+        <label>Selecione os itens:</label><br>
+        <input type="checkbox" name="laticínios[]" value="manteiga"> Manteiga    
+        <input type="checkbox" name="laticínios[]" value="danone"> Danone
+        <input type="checkbox" name="laticínios[]" value="leite"> Leite
+        <input type="checkbox" name="laticínios[]" value="leite condensado"> Leite condensado
+        <input type="checkbox" name="laticínios[]" value="outro"> Outro
+        <br><br>
+
+
+        <Label>Nome do produto:</Label>
+        <select name="produto_laticínio">
+             <option value="">Selecione o nome do produto</option>
+             <option value="manteiga">Manteiga</option>
+             <option value="danone">Danone</option>
+             <option value="leite">Leite</option>
+             <option value="leite condensado">Leite condensado</option>
+             <option value="outro">Outro</option>
+        </select>
+
+        <label>Unidades:</label>
+        <input type="number" name="quantidade_Laticínio" min="1"  style="width: 50px;">
+</fieldset>
+<br>
+
+
+<!-- Categoria de proteínas -->
+<fieldset>
+        <legend><span style="font-size:24px;">🥩</span> Proteínas</legend>
+        
+        <label>Selecione os itens:</label><br>
+        <input type="checkbox" name="proteínas[]" value="carne"> Carne   
+        <input type="checkbox" name="proteínas[]" value="frango"> Frango
+        <input type="checkbox" name="proteínas[]" value="peixe"> Peixe
+        <input type="checkbox" name="proteínas[]" value="ovo"> Ovo
+        <input type="checkbox" name="proteínas[]" value="outro"> Outro
+        <br><br>
+
+
+        <Label>Nome do produto:</Label>
+        <select name="produto_proteínas">
+             <option value="">Selecione o nome do produto</option>
+             <option value="carne">Carne</option>
+             <option value="frango">Frango</option>
+             <option value="peixe">Peixe</option>
+             <option value="ovo">Ovo</option>
+             <option value="outro">Outro</option>
+        </select>
+
+        <label>Unidades:</label>
+        <input type="number" name="quantidade_Proteínas" min="1"  style="width: 50px;">
+</fieldset>
+<br>
+  
+ <!-- Categoria de higiene pessoal -->
+<fieldset>
+        <legend><span style="font-size:24px;">🧼</span> Higiene pessoal</legend>
+        
+        <label>Selecione os itens:</label><br>
+        <input type="checkbox" name="higiene pessoal[]" value="pasta de dente"> Pasta de dente
+        <input type="checkbox" name="higiene pessoal[]" value="fio dental"> Fio dental
+        <input type="checkbox" name="higiene pessoal[]" value="higiene íntima"> Higiene Íntima
+        <input type="checkbox" name="higiene pessoal[]" value="shampoo e condicionador"> Shampoo e Condicionador
+        <input type="checkbox" name="higiene pessoal[]" value="creme de barbear"> Creme de barbear
+        <input type="checkbox" name="higiene pessoal[]" value="creme de pentear"> Creme de pentear
+        <input type="checkbox" name="higiene pessoal[]" value="hidratante"> Hidratante
+        <input type="checkbox" name="higiene pessoal[]" value="absorvente"> Absorvente
+        <input type="checkbox" name="higiene pessoal[]" value="outro"> Outro
+        <br><br>
+
+
+        <Label>Nome do produto:</Label>
+        <select name="produto_higiene pessoal">
+             <option value="">Selecione o nome do produto</option>
+             <option value="pasta de dente">Pasta de dente</option>
+             <option value="fio dental">Fio dental</option>
+             <option value="higiene íntima">Higiene íntima</option>
+             <option value="creme de barbear">Creme de barbear</option>
+             <option value="creme de pentear">Creme de pentear</option>
+             <option value="hidratante">Hidratante</option>
+             <option value="absorvente">Absorvente</option>
+             <option value="outro">Outro</option>
+        </select>
+
+        <label>Unidades:</label>
+        <input type="number" name="quantidade_higiene pessoal" min="1"  style="width: 50px;">
+</fieldset>
+<br>
+
+             
+     <!-- Categoria de Limpeza -->
+<fieldset>
+        <legend><span style="font-size:24px;">🧹</span> Limpeza</legend>
+        
+        <label>Selecione os itens:</label><br>
+        <input type="checkbox" name="limpeza[]" value="desinfetante"> Desinfetante
+        <input type="checkbox" name="limpeza[]" value="amaciante"> Amaciante
+        <input type="checkbox" name="limpeza[]" value="água sanitária"> Água sanitária
+        <input type="checkbox" name="limpeza[]" value="koala"> Koala
+        <input type="checkbox" name="limpeza[]" value="ciff desengordurante"> Desengordurante
+        <input type="checkbox" name="limpeza[]" value="bucha de pratos"> Bucha de pratos
+        <input type="checkbox" name="limpeza[]" value="papel toalha"> Papel toalha
+        <input type="checkbox" name="limpeza[]" value="casa e perfume"> Casa e perfume
+        <input type="checkbox" name="limpeza[]" value="cloro banheiro"> Cloro banheiro
+        <input type="checkbox" name="limpeza[]" value="detergente"> Detergente
+        <input type="checkbox" name="limpeza[]" value="sabão"> Sabão
+        <input type="checkbox" name="limpeza[]" value="outro"> Outro
+        <br><br>
+
+
+        <Label>Nome do produto:</Label>
+        <select name="produto_limpeza">
+             <option value="">Selecione o nome do produto</option>
+             <option value="desinfetante">Desinfetante</option>
+             <option value="amaciante">Amaciante</option>
+             <option value="água sanitária">Água sanitária</option>
+             <option value="koala">Koala</option>
+             <option value="ciff desengordurante">Ciff desengordurante</option>
+             <option value="bucha de pratos">Bucha de pratos</option>
+             <option value="papel toalha">Papel toalha</option>
+             <option value="cloro banheiro">Cloro banheiro</option>
+             <option value="detergente">Detergente</option>
+             <option value="sabão">Sabão</option>
+             <option value="outro">Outro</option>
+        </select>
+
+        <label>Unidades:</label>
+        <input type="number" name="quantidade_limpeza" min="1"  style="width: 50px;">
+</fieldset>
+<br>
+
+
+ <!-- Categoria: vegetais e verduras -->
+<fieldset>
+        <legend><span style="font-size:24px;">🥬</span> Limpeza</legend>
+        
+        <label>Selecione os itens:</label><br>
+        <input type="checkbox" name="vegetais e verduras[]" value="tomate"> Tomate
+        <input type="checkbox" name="vegetais e verduras[]" value="cebola"> Cebola
+        <input type="checkbox" name="vegetais e verduras[]" value="brócolis"> Brócolis
+        <input type="checkbox" name="vegetais e verduras[]" value="pimentão"> Pimentão
+        <input type="checkbox" name="vegetais e verduras[]" value="rúcula"> Rúcula
+        <input type="checkbox" name="vegetais e verduras[]" value="palmito"> Palmito
+        <input type="checkbox" name="vegetais e verduras[]" value="acelga"> Acelga
+        <input type="checkbox" name="vegetais e verduras[]" value="alface"> Alface
+        <input type="checkbox" name="vegetais e verduras[]" value="couve"> Couve
+        <input type="checkbox" name="vegetais e verduras[]" value="espinafre"> Espinafre
+        <input type="checkbox" name="vegetais e verduras[]" value="alho"> Alho
+        <input type="checkbox" name="vegetais e verduras[]" value="alho poró"> Alho poró
+        <input type="checkbox" name="vegetais e verduras[]" value="tomilho"> Tomilho
+        <input type="checkbox" name="vegetais e verduras[]" value="cebolinha"> Cebolinha
+        <input type="checkbox" name="vegetais e verduras[]" value="coentro"> Coentro
+        <input type="checkbox" name="vegetais e verduras[]" value="outro"> Outro
+        <br><br>
+
+
+        <Label>Nome do produto:</Label>
+        <select name="produto_vegetais e verduras">
+             <option value="">Selecione o nome do produto</option>
+             <option value="tomate">Tomate</option>
+             <option value="cebola">Cebola</option>
+             <option value="brócolis">Brócolis</option>
+             <option value="pimentão">Pimentão</option>
+             <option value="rúcula">Rúcula</option>
+             <option value="palmito">Palmito</option>
+             <option value="acelga">Acelga</option>
+             <option value="alface">Alface</option>
+             <option value="couve">Couve</option>
+             <option value="espinafre">Espinafre</option>
+             <option value="alho">Alho</option>
+             <option value="alho poró">Alho poró</option>
+             <option value="tomilho">Tomilho</option>
+             <option value="cebolinha">Cebolinha</option>
+             <option value="coentro">Coentro</option>
+             <option value="outro">Outro</option>
+        </select>
+
+        <label>Unidades:</label>
+        <input type="number" name="quantidade_vegetais e verduras" min="1"  style="width: 50px;">
+</fieldset>
+<br>
+
+        </div>
+        <br>
+        </select> <br>
+
+
+        <button type="submit">Enviar lista</button>
+
+        
+<!-- Adicionar espaços para valores e calculo do total para saber quanto dará a feira antes de chegar ao caixa -->
+
+     </form>
+
+    </body>
+</html>
