@@ -42,8 +42,11 @@
 
         <label>Unidades:</label>
         <input type="number" name="quantidade_básico" min="1"  style="width: 50px;">
+        <button onclick="adicionarItem()">Adicionar</button>
+
 </fieldset>
 <br>
+
 
 <!-- Categoria de laticínios -->
 <fieldset>
@@ -70,6 +73,7 @@
 
         <label>Unidades:</label>
         <input type="number" name="quantidade_Laticínio" min="1"  style="width: 50px;">
+        <button onclick="adicionarItem()">Adicionar</button>
 </fieldset>
 <br>
 
@@ -99,6 +103,7 @@
 
         <label>Unidades:</label>
         <input type="number" name="quantidade_Proteínas" min="1"  style="width: 50px;">
+        <button onclick="adicionarItem()">Adicionar</button>
 </fieldset>
 <br>
   
@@ -134,6 +139,7 @@
 
         <label>Unidades:</label>
         <input type="number" name="quantidade_higiene pessoal" min="1"  style="width: 50px;">
+        <button onclick="adicionarItem()">Adicionar</button>
 </fieldset>
 <br>
 
@@ -176,13 +182,14 @@
 
         <label>Unidades:</label>
         <input type="number" name="quantidade_limpeza" min="1"  style="width: 50px;">
+        <button onclick="adicionarItem()">Adicionar</button>
 </fieldset>
 <br>
 
 
  <!-- Categoria: vegetais e verduras -->
 <fieldset>
-        <legend><span style="font-size:24px;">🥬</span> Limpeza</legend>
+        <legend><span style="font-size:24px;">🥬</span>Vegetais e verduras</legend>
         
         <label>Selecione os itens:</label><br>
         <input type="checkbox" name="vegetais e verduras[]" value="tomate"> Tomate
@@ -227,12 +234,85 @@
 
         <label>Unidades:</label>
         <input type="number" name="quantidade_vegetais e verduras" min="1"  style="width: 50px;">
+        <button onclick="adicionarItem()">Adicionar</button>
 </fieldset>
 <br>
 
         </div>
         <br>
         </select> <br>
+
+  <!-- tabela de total -->
+
+<h2>📝 Itens adicionados à lista</h2>
+<table border="1" id="tabelaCompras">
+  <thead>
+    <tr>
+      <th>Categoria</th>
+      <th>Produto</th>
+      <th>Quantidade</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+  const tabela = document.getElementById("tabelaCompras").getElementsByTagName("tbody")[0];
+  let lista = [];
+
+  function adicionarItem() {
+    event.preventDefault(); // Evita envio do formulário
+
+    const categorias = [
+      { nome: "Básicos", select: "produto_básico", input: "quantidade_básico" },
+      { nome: "Laticínios", select: "produto_laticínio", input: "quantidade_Laticínio" },
+      { nome: "Proteínas", select: "produto_proteínas", input: "quantidade_Proteínas" },
+      { nome: "Higiene pessoal", select: "produto_higiene pessoal", input: "quantidade_higiene pessoal" },
+      { nome: "Limpeza", select: "produto_limpeza", input: "quantidade_limpeza" },
+      { nome: "Vegetais e verduras", select: "produto_vegetais e verduras", input: "quantidade_vegetais e verduras" }
+    ];
+
+    categorias.forEach(cat => {
+      const produto = document.getElementsByName(cat.select)[0].value;
+      const quantidade = parseInt(document.getElementsByName(cat.input)[0].value);
+
+      if (produto && quantidade > 0) {
+        lista.push({ categoria: cat.nome, produto, quantidade });
+        document.getElementsByName(cat.select)[0].value = "";
+        document.getElementsByName(cat.input)[0].value = "";
+      }
+    });
+
+    atualizarTabela();
+  }
+
+  function atualizarTabela() {
+    tabela.innerHTML = "";
+
+    lista.forEach((item, index) => {
+      const linha = tabela.insertRow();
+      linha.insertCell(0).textContent = item.categoria;
+      linha.insertCell(1).textContent = item.produto;
+      linha.insertCell(2).textContent = item.quantidade;
+
+      const celulaAcoes = linha.insertCell(3);
+      const botaoRemover = document.createElement("button");
+      botaoRemover.textContent = "Remover";
+      botaoRemover.onclick = () => removerItem(index);
+      celulaAcoes.appendChild(botaoRemover);
+    });
+  }
+
+  function removerItem(index) {
+    lista.splice(index, 1);
+    atualizarTabela();
+  }
+</script>
+
+
+
+
 
 
         <button type="submit">Enviar lista</button>
